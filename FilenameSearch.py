@@ -1,7 +1,7 @@
 from getInput import getInput
 from pathlib import Path
 
-def filenameSearch(filename):
+def getPathsAndFilenames():
     current_path = Path.cwd()
     entries = list(current_path.iterdir())
     full_paths = [str(entry) for entry in entries]
@@ -9,5 +9,4 @@ def filenameSearch(filename):
 
     print(current_path, full_paths, relative_names)
 
-
-filenameSearch("dave")
+getPathsAndFilenames()
