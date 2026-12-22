@@ -11,7 +11,9 @@ def getPathsAndFilenames():
 
     return (currentPath, fullPaths, relativeNames)
 
-def filenameSearch(searchTerm, fullPaths, relativeNames):
+def filenameSearch(searchTerm):
+    currentPath, fullPaths, relativeNames = getPathsAndFilenames()
+
     matches = []
 
     for index, name in enumerate(relativeNames):
@@ -20,7 +22,7 @@ def filenameSearch(searchTerm, fullPaths, relativeNames):
 
     return matches
 
-currentPath, fullPaths, relativeNames = getPathsAndFilenames()
-matches                               = filenameSearch("put", fullPaths, relativeNames)
-
+# currentPath, fullPaths, relativeNames = getPathsAndFilenames()
+matches                               = filenameSearch("put")
+#
 print(matches)
