@@ -13,7 +13,7 @@ def stringOccurenceSearch(searchTerm):
     occurences = []
 
     for filename in relativeNames:
-        with open(filename, "r") as file:
+        with open(filename, "r", encoding="utf-8") as file:
             lines = file.readlines()
             # print(filename, lines)
 
@@ -21,6 +21,8 @@ def stringOccurenceSearch(searchTerm):
                 if searchTerm in line:
                     occurences.append((f"In {filename}",f"Line {lineNumber}", line))
 
-    print(occurences)
+    return occurences
+
+    # print(occurences)
 
 # stringOccurenceSearch("rch")

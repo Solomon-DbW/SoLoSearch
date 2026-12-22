@@ -1,9 +1,15 @@
-def getInput():
-    searchTypes = ["Filename", "String occurence"]
+from FilenameSearch import filenameSearch
+from stringOccurenceSearch import stringOccurenceSearch
 
-    searchTypeNum = int(input("Enter what search you want: \n(1): File name search \n(2): String occurence search:\n"))
+searchTypes = ["Filename", "String occurence"]
 
-    searchTerm = input("Enter the search term:\n")
+searchTypeNum = int(input("Enter what search you want: \n(1): File name search \n(2): String occurence search:\n"))
 
-    return (searchTypes[searchTypeNum - 1], searchTerm)
+if searchTypeNum == 1:
+    searchTerm = input("Enter the filename to search for:\n")
+    print(filenameSearch(searchTerm))
+
+elif searchTypeNum == 2:
+    searchTerm = input("Enter the string to search for:\n")
+    print(stringOccurenceSearch(searchTerm))
 

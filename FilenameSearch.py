@@ -1,4 +1,4 @@
-from getInput import getInput
+# from getInput import getInput
 from pathlib import Path
 
 def getPathsAndFilenames():
