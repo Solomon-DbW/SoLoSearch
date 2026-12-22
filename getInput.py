@@ -1,6 +1,3 @@
-from re import search
-
-
 def getInput():
     searchTypes = ["Filename", "String occurence"]
 
@@ -10,4 +7,3 @@ def getInput():
 
     return (searchTypes[searchTypeNum - 1], searchTerm)
 
-print(getInput())
