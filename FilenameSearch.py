@@ -2,11 +2,25 @@ from getInput import getInput
 from pathlib import Path
 
 def getPathsAndFilenames():
-    current_path = Path.cwd()
-    entries = list(current_path.iterdir())
-    full_paths = [str(entry) for entry in entries]
-    relative_names = [entry.name for entry in entries]
+    currentPath = Path.cwd()
+    entries = list(currentPath.iterdir())
+    fullPaths = [str(entry) for entry in entries]
+    relativeNames = [entry.name for entry in entries]
 
-    print(current_path, full_paths, relative_names)
+    print(currentPath, fullPaths, relativeNames)
 
-getPathsAndFilenames()
+    return (currentPath, fullPaths, relativeNames)
+
+def filenameSearch(searchTerm, fullPaths, relativeNames):
+    matches = []
+
+    for index, name in enumerate(relativeNames):
+        if searchTerm in name:
+            matches.append((name, fullPaths[index]))
+
+    return matches
+
+currentPath, fullPaths, relativeNames = getPathsAndFilenames()
+matches                               = filenameSearch("put", fullPaths, relativeNames)
+
+print(matches)
