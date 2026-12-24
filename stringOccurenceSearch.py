@@ -1,13 +1,16 @@
+from pathlib import Path
 from FilenameSearch import filenameSearch 
 
 def stringOccurenceSearch(searchTerm):
-    matches = filenameSearch(searchTerm)
+    currentPath = Path.cwd()
+    # matches = filenameSearch(currentPath)
+    entries = list(currentPath.iterdir())
     # print(matches)
 
-    relativeNames = [match[0] for match in matches]
+    relativeNames = [entry.name for entry in entries]
     # print(relativeNames)
 
-    fullPaths = [match[1] for match in matches]
+    fullPaths = [str(entry) for entry in entries]
     # print(fullPaths)
 
     occurences = []
@@ -18,8 +21,8 @@ def stringOccurenceSearch(searchTerm):
             # print(filename, lines)
 
             for lineNumber, line in enumerate(lines):
-                if searchTerm in line:
-                    occurences.append((f"In {filename}",f"Line {lineNumber}", line))
+                if searchTerm in line.strip("\n"):
+                    occurences.append((f"In {filename}",f"Line {lineNumber}", line.replace("\n", "")))
 
     return occurences
 
