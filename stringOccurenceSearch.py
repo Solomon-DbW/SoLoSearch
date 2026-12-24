@@ -5,9 +5,18 @@ def stringOccurenceSearch(searchTerm):
     currentPath = Path.cwd()
     # matches = filenameSearch(currentPath)
     entries = list(currentPath.iterdir())
-    # print(matches)
+    # nonDirs = [not Path(path).is_dir() for path in entries]
+    nonDirs = []
 
-    relativeNames = [entry.name for entry in entries]
+    for path in entries:
+        if not Path(path).is_dir():
+            nonDirs.append(path)
+
+    # print(f"Nondirs = {nonDirs}")
+    # print(matches)
+    # print(entries)
+
+    relativeNames = [entry.name for entry in nonDirs]
     # print(relativeNames)
 
     fullPaths = [str(entry) for entry in entries]
